@@ -1,0 +1,206 @@
+body {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+#header {
+    max-width: 1200px;
+    margin: 0  auto;
+    padding: 24px 40px;
+
+}
+#header .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#header .top img {width: 40px;}
+#header .top nav {
+    display: flex;
+    gap: 22px;
+    }
+#header .top nav a {font-size: 20px; transition: all 0.3s ease;}
+#header .top nav a.portfolio {color: #0BEC12;}
+#header .top .menu {
+    display: none;
+    width: 30px;
+    height: 22px;
+    flex-flow: column nowrap;
+    justify-content: space-between;
+}
+#header .top .menu span { width: 100%; height: 3px; background: #fff; }
+#header .top .menu span:nth-child(1) { width: 50%; }
+#header .top .menu span:nth-child(2) {}
+#header .top .menu span:nth-child(3) { width: 75%; }
+#header .th {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-top: 20px;
+}
+#header .th h1 { font-size: 24px;}
+#header .th a {
+    position: absolute;
+    right:0;
+    margin-top: 5px;
+}
+
+#portfolioes {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+#portfolioes .cards {
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: 16px;
+}
+#portfolioes .cards .card {
+    background: #333;
+    border-radius: 10px;
+    padding: 16px;
+    position: relative;
+    transition: all 0.3s ease;
+    display: flex; align-items: center;
+    gap: 20px;
+}
+#portfolioes .cards .card .photo {
+    width: 150px; height: 110px;
+    background: #fff;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#portfolioes .cards .card .photo img {
+    height: 100px; width: 100px;
+    object-fit: contain;
+    transition: all 0.3s ease;
+}
+#portfolioes .cards .card .right {}
+#portfolioes .cards .card .right h2 {
+    padding-bottom: 3px;
+    font-size: 24px;
+}
+#portfolioes .cards .card .right p {
+    padding-bottom: 22px;
+    color: #C6C6C6;
+}
+#portfolioes .cards .card .right .member {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 6px;
+}
+#portfolioes .cards .card .right .member span{
+    display: inline-block;
+    border-radius: 5px;
+    padding: 2px 7px;
+    margin: auto 3px;
+    background: #898989;
+    color: #000
+}
+#portfolioes .cards .card .right .member .leader {
+    background: #2188B6;
+    color: #fff
+}
+#portfolioes .cards .card .hamburger {
+    position: absolute;
+    top: 18px;
+    right: 16px;
+    width: 20px;
+    height: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+#portfolioes .cards .card .hamburger span {
+    width: 100%;
+    border: 1px solid #898989;
+    transition: width 0.3s;
+}
+#portfolioes .cards .card .hamburger span:nth-child(1){}
+#portfolioes .cards .card .hamburger span:nth-child(2){}
+#portfolioes .cards .card .hamburger span:nth-child(3){align-self: flex-end;}
+
+
+#footer {
+    margin-top: 40px;
+    background: #333;
+}
+#footer .down {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: center;
+}
+#footer .down .sns {
+    display: flex; flex-flow: column nowrap;
+    align-items: flex-start;
+    gap: 10px;
+    
+}
+#footer .down .sns a {}
+#footer .down .sns .imagg, #footer .down .sns .mail {
+    display: flex; flex-flow: row nowrap;
+    align-items: center;
+    gap: 10px;
+}
+#footer .down .sns .imagg a {}
+#footer .down .sns .imagg a img {
+    width: 30px; height: 30px;
+    padding: 5px;
+    background: #000000;
+    border-radius: 50%;
+    box-sizing: border-box;
+}
+#footer .down .sns .mail img {
+    width: 30px; height: 30px;
+    padding: 5px;
+    background: #000000;
+    border-radius: 50%;
+    box-sizing: border-box;
+}
+#footer .down .sns .mail span {}
+#footer .down .links { display: flex; margin-right: 100px;}
+#footer .down .links a { padding: 0 15px;line-height: 15px;}
+#footer .down .links a + a { border-left: 1px solid #606060; }
+#footer .copy {
+    padding: 12px;
+    background: #292929;
+    color: #CCCCCC;
+    font-size: 13px;
+    text-align: center;
+}
+
+#header .top nav a:hover {transform: translateY(-2px);}
+#portfolioes .cards .card:hover { transform: translateY(-2px);}
+#portfolioes .cards .card:hover .photo img {transform: scale(1.1);}
+#portfolioes .cards .card:hover .hamburger span:nth-child(1),
+#portfolioes .cards .card:hover .hamburger span:nth-child(3) {width: 50%;}
+
+#footer a { transition: all 0.3s ease; }
+#footer a:hover { transform: translateY(-2px); }
+
+@media (max-width: 1024px) {
+    #footer .down { flex-flow: column nowrap; gap: 40px; }
+    #footer .down .links { margin-right: 0; }
+}
+
+@media (max-width: 800px) {
+    #header { padding: 24px 16px; }
+    #header .top nav { display: none; }
+    #header .top .menu { display: flex; }
+    #header .top img { width: 30px; }
+
+    #portfolioes { padding: 0 16px; }
+    #portfolioes .cards .card { flex-flow: column nowrap; align-items: center; }
+    #portfolioes .cards .card .right { text-align: center; }
+    
+    #footer .down { padding: 40px 16px; }
+    #footer .down .links { flex-flow: row wrap; justify-content: center; gap: 12px 0; }
+    #footer .down .links a { padding: 0 12px; }
+}
