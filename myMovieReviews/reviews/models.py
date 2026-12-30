@@ -28,8 +28,9 @@ class Review(models.Model):
     actors = models.CharField(max_length=200)
     genre = models.CharField(max_length=20, choices=GENRE_CHOICES)
     rating = models.DecimalField(max_digits=2, decimal_places=1)
-    running_time = models.PositiveIntegerField()  # 분 단위
+    running_time = models.PositiveIntegerField()
     content = models.TextField()
+    poster = models.URLField(max_length=500, blank=True)
 
     def __str__(self):
         return self.title

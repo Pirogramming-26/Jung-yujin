@@ -4,11 +4,15 @@ from .models import Review, Director
 def review_list(request):
     sort = request.GET.get('sort', 'title')
     genre = request.GET.get('genre', '')
+    q = request.GET.get('q', '').strip()
 
     reviews = Review.objects.all()
 
     if genre:
         reviews = reviews.filter(genre=genre)
+
+    if q:
+        reviews = reviews.filter(title__contains=q)
 
     if sort == 'rating':
         reviews = reviews.order_by('-rating')
@@ -22,6 +26,7 @@ def review_list(request):
         'sort': sort,
         'genre': genre,
         'genres': Review.GENRE_CHOICES,
+        'q': q,
     })
 
 def review_detail(request, pk):

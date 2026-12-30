@@ -19,15 +19,26 @@
     </select>
   </label>
 
+  <label>제목 검색
+    <input type="text" name="q" value="{{ q }}">
+  </label>
+
   <button type="submit">적용</button>
 </form>
 
-{% for review in reviews %}
-<div>
-  <h2><a href="{% url 'reviews:review_detail' review.pk %}">{{ review.title }}</a></h2>
-  <p>개봉년도 {{ review.release_year }}년</p>
-  <p>장르 {{ review.get_genre_display }}</p>
-  <p>별점 {{ review.rating }}</p>
+<div class="grid">
+  {% for review in reviews %}
+  <div class="card">
+    {% if review.poster %}
+    <img src="{{ review.poster }}" alt="{{ review.title }} 포스터">
+    {% endif %}
+    <h2><a href="{% url 'reviews:review_detail' review.pk %}">{{ review.title }}</a></h2>
+    <p>개봉년도 {{ review.release_year }}년</p>
+    <p>장르 {{ review.get_genre_display }}</p>
+    <p>별점 {{ review.rating }}</p>
+  </div>
+  {% empty %}
+  <p>조건에 맞는 리뷰가 없어요.</p>
+  {% endfor %}
 </div>
-{% endfor %}
 {% endblock %}
