@@ -33,3 +33,8 @@ class Review(models.Model):
 
     def __str__(self):
         return self.title
+
+    def running_time_display(self):
+        hours = self.running_time // 60
+        minutes = self.running_time % 60
+        return f'{hours}시간 {minutes}분'
