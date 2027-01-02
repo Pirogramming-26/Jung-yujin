@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SW Idea Manage</title>
+
+    <style>
+        body { margin: 0; background: #eef3f7; color: #222; font-family: Gulim, "Malgun Gothic", sans-serif; font-size: 15px; }
+
+        nav { 
+            padding: 12px; 
+            background: #cfe2f3; 
+            border-bottom: 2px solid #6fa8dc; 
+            text-align: center; }
+        nav a, nav span { margin: 0 8px; }
+        nav form { display: inline; }
+        main { 
+            width: 860px; 
+            margin: 20px auto; 
+            padding: 20px; 
+            background: white; 
+            border: 2px solid #6fa8dc; }
+        h1 { padding-bottom: 8px; border-bottom: 2px solid #6fa8dc; text-align: center; color: #1c4587; }
+        main form p label { display: inline-block; width: 90px; font-weight: bold; }
+        .errorlist { color: red; }
+
+        .idea-list { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 10px; margin-top: 15px; }
+        .idea-card { padding: 8px; 
+            border: 1px solid gray; 
+            background: #fffbe6; 
+        }
+        .thumb { position: relative; }
+        .thumb img { 
+            display: block; 
+            width: 100%; height: 150px; 
+            object-fit: cover; 
+            border: 1px solid gray; 
+            box-sizing: border-box; }
+        .star-btn { border: none; background: none; font-size: 24px; color: lightgray; cursor: pointer; text-shadow: 0 0 2px black; }
+        .star-btn.starred { color: gold; }
+        .thumb .star-btn { 
+            position: absolute; 
+            top: 2px; 
+            right: 2px; 
+        }
+        .pagination { margin-top: 20px; text-align: center; }
+        .pagination a, .pagination strong { margin: 0 5px; }
+        .actions { 
+            margin-top: 20px; 
+            padding-top: 10px; 
+            border-top: 1px solid #ccc; 
+            text-align: center; 
+        }
+        .actions a { margin: 0 8px; }
+        .actions form { display: inline; }
+</style>
+</head>
+
+<body>
+    <nav>
+        <a href="{% url 'ideas:create' %}">아이디어 등록</a>
+        <a href="{% url 'ideas:list' %}">아이디어 관리</a>
+        <a href="{% url 'devtools:create' %}">개발툴 등록</a>
+        <a href="{% url 'devtools:list' %}">개발툴 관리</a>
+
+        {% if user.is_authenticated %}
+        <span>{{ user.nickname }}님</span>
+        <form action="{% url 'users:logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit">로그아웃</button>
+        </form>
+        {% else %}
+        <a href="{% url 'users:login' %}">로그인</a>
+        <a href="{% url 'users:signup' %}">회원가입</a>
+        {% endif %}
+    </nav>
+
+
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <script>
+        const isLoggedIn = "{{ user.is_authenticated }}" === "True";
+
+        async function sendPost(url, data = {}) {
+            if (!isLoggedIn) {
+                location.href = "{% url 'users:login' %}?next=" + encodeURIComponent(location.pathname + location.search);
+                return null;
+            }
+            const response = await fetch(url, {
+                method: "POST",
+                headers: { "X-CSRFToken": "{{ csrf_token }}" },
+                body: new URLSearchParams(data),
+            });
+            return response.json();
+        }
+
+        document.querySelectorAll(".interest-btn").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+                const result = await sendPost(btn.dataset.url, { action: btn.dataset.action });
+                if (result) {
+                    btn.parentElement.querySelector(".interest-value").textContent = result.interest;
+                }
+            });
+        });
+        document.querySelectorAll(".star-btn").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+                const result = await sendPost(btn.dataset.url);
+                if (result) {
+                    btn.classList.toggle("starred", result.starred);
+                }
+            });
+});
+    </script>
+</body>
+
+</html>

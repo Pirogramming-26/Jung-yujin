@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Idea List</h1>
+<form method="get">
+    <select name="sort" onchange="this.form.submit()">
+        <option value="latest" {% if sort == "latest" %}selected{% endif %}>최신순</option>
+        <option value="oldest" {% if sort == "oldest" %}selected{% endif %}>등록순</option>
+        <option value="star" {% if sort == "star" %}selected{% endif %}>찜하기순</option>
+        <option value="name" {% if sort == "name" %}selected{% endif %}>이름순</option>
+    </select>
+    <input type="text" name="q" value="{{ q }}" placeholder="제목 또는 개발툴">
+    <button type="submit">검색</button>
+</form>
+
+<div class="idea-list">
+    {% for idea in ideas %}
+    <div class="idea-card">
+        <div class="thumb">
+            <img src="{{ idea.image.url }}" alt="{{ idea.title }}" width="200">
+            <button type="button" class="star-btn {% if idea.pk in starred_ids %}starred{% endif %}"
+                data-url="{% url 'ideas:star' idea.pk %}">★</button>
+        </div>
+        <p><a href="{% url 'ideas:detail' idea.pk %}">{{ idea.title }}</a></p>
+        <p>예상 개발 툴: {{ idea.devtool.name }}</p>
+        <p>아이디어 관심도:
+            <button type="button" class="interest-btn" data-url="{% url 'ideas:interest' idea.pk %}"
+                data-action="up">+</button>
+            <span class="interest-value">{{ idea.interest }}</span>
+            <button type="button" class="interest-btn" data-url="{% url 'ideas:interest' idea.pk %}"
+                data-action="down">-</button>
+        </p>
+    </div>
+    {% empty %}
+    <p>등록된 아이디어가 없어요.</p>
+    {% endfor %}
+</div>
+
+<div class="pagination">
+    {% if ideas.has_previous %}
+    <a href="?sort={{ sort }}&q={{ q|urlencode }}&page={{ ideas.previous_page_number }}">이전</a>
+    {% endif %}
+
+    {% for num in ideas.paginator.page_range %}
+    {% if num == ideas.number %}
+    <strong>{{ num }}</strong>
+    {% else %}
+    <a href="?sort={{ sort }}&q={{ q|urlencode }}&page={{ num }}">{{ num }}</a>
+    {% endif %}
+    {% endfor %}
+
+    {% if ideas.has_next %}
+    <a href="?sort={{ sort }}&q={{ q|urlencode }}&page={{ ideas.next_page_number }}">다음</a>
+    {% endif %}
+</div>
+{% endblock %}
